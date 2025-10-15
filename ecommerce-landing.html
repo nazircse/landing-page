@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCommerce for Good - Supporting Special Needs Education Through Commerce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="80" fill="rgba(255,255,255,0.1)"/><circle cx="900" cy="400" r="120" fill="rgba(255,255,255,0.1)"/><circle cx="600" cy="200" r="60" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat;
+            background-size: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+            opacity: 0.95;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #f5576c;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #f5576c;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: #fff;
+            padding: 100px 0;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #f5576c;
+        }
+
+        .mission-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .mission-visual {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .mission-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .mission-stat {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .mission-label {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            border-radius: 15px;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f5576c;
+        }
+
+        .feature-description {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Revenue Impact Section */
+        .revenue-impact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .impact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* CRM Features */
+        .crm-features {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .crm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .crm-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .crm-card h3 {
+            color: #f5576c;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .crm-card ul {
+            list-style: none;
+        }
+
+        .crm-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            color: #555;
+        }
+
+        .crm-card li:before {
+            content: "✓ ";
+            color: #f5576c;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Story Section */
+        .story {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 100px 0;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .story-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .story-highlight {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: #2d3748;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .mission-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Shop with Purpose, Change Lives</h1>
+                <p>eCommerce Platform Empowering 1,700 Special Needs Schools</p>
+                <div class="hero-subtitle">
+                    Every purchase supports a child's education, therapy, and dreams
+                </div>
+                <div class="cta-buttons">
+                    <a href="#features" class="btn btn-primary">Explore Platform</a>
+                    <a href="#impact" class="btn btn-secondary">See the Impact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="container">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h2>Commerce That Cares</h2>
+                    <p>
+                        Imagine a marketplace where every transaction creates opportunity. Where buying a product 
+                        means funding therapy sessions, educational materials, and specialized care for children 
+                        with special needs.
+                    </p>
+                    <p>
+                        Our integrated eCommerce and CRM platform transforms each of the 1,700 special needs schools 
+                        into sustainable social enterprises. Schools can sell products, manage customer relationships, 
+                        and generate revenue that directly benefits their students.
+                    </p>
+                    <p>
+                        This isn't just online shopping—it's a movement where commerce becomes a force for inclusion, 
+                        dignity, and empowerment.
+                    </p>
+                </div>
+                <div class="mission-visual">
+                    <div class="mission-icon">🛒💝</div>
+                    <div class="mission-stat">1,700</div>
+                    <div class="mission-label">School Stores Creating Impact</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Complete eCommerce Solution</h2>
+            <p class="section-subtitle">
+                A powerful, easy-to-use platform built specifically for special needs schools to create sustainable revenue streams
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏪</div>
+                    <h3 class="feature-title">Multi-School Storefronts</h3>
+                    <p class="feature-description">
+                        Each school gets its own beautiful, branded online store. Showcase unique products, 
+                        student-made crafts, and specialized educational materials.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛍️</div>
+                    <h3 class="feature-title">Smart Shopping Experience</h3>
+                    <p class="feature-description">
+                        Category-based browsing, detailed product pages, seamless cart experience, and 
+                        guest checkout—making it easy for customers to support your mission.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3 class="feature-title">Flexible Payment Options</h3>
+                    <p class="feature-description">
+                        SSLCommerz payment gateway integration with cash on delivery option. 
+                        Secure, trusted, and accessible for all Bangladeshi customers.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3 class="feature-title">Order Management</h3>
+                    <p class="feature-description">
+                        Real-time order tracking, status updates, and fulfillment management. 
+                        Keep customers informed and build lasting trust.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Wholesale & Global Reach</h3>
+                    <p class="feature-description">
+                        Wholesale ordering with dollar conversion for international buyers. 
+                        Expand your impact beyond Bangladesh and reach global supporters.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">Product Inquiry System</h3>
+                    <p class="feature-description">
+                        Direct communication channel for custom orders and special requests. 
+                        Build relationships and understand customer needs better.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revenue Impact Section -->
+    <section class="revenue-impact" id="impact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Revenue That Transforms</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9); margin-bottom: 40px;">
+                Every taka earned goes directly to improving the lives of special needs children
+            </p>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number">100%</div>
+                    <div class="impact-label">Revenue to Schools</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">24/7</div>
+                    <div class="impact-label">Always Open</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">∞</div>
+                    <div class="impact-label">Opportunities Created</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">💯</div>
+                    <div class="impact-label">Impact Driven</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRM Features Section -->
+    <section class="crm-features">
+        <div class="container">
+            <h2 class="section-title">Powerful CRM & Analytics</h2>
+            <p class="section-subtitle">
+                Data-driven insights to grow your impact and optimize operations
+            </p>
+            
+            <div class="crm-grid">
+                <div class="crm-card">
+                    <h3>📊 Comprehensive Dashboard</h3>
+                    <ul>
+                        <li>Daily sales and revenue tracking</li>
+                        <li>Order summary and status</li>
+                        <li>Real-time performance metrics</li>
+                        <li>Visual analytics and graphs</li>
+                    </ul>
+                </div>
+
+                <div class="crm-card">
+                    <h3>📈 Growth Analytics</h3>
+                    <ul>
+                        <li>Monthly and weekly sales reports</li>
+                        <li>Growth trend analysis</li>
+                        <li>Maximum order value tracking</li>
+                        <li>Revenue optimization insights</li>
+                    </ul>
+                </div>
+
+                <div class="crm-card">
+                    <h3>🎯 Order Management</h3>
+                    <ul>
+                        <li>Multi-status order tracking</li>
+                        <li>Automated status updates</li>
+                        <li>Wholesale order management</li>
+                        <li>Inquiry and custom order handling</li>
+                    </ul>
+                </div>
+
+                <div class="crm-card">
+                    <h3>🏭 Multi-Vendor Support</h3>
+                    <ul>
+                        <li>Vendor product management</li>
+                        <li>Inventory synchronization</li>
+                        <li>Performance tracking</li>
+                        <li>Seamless integration with VMS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story">
+        <div class="container">
+            <div class="story-content">
+                <h2>More Than Transactions</h2>
+                <p class="story-text">
+                    When you shop through our platform, you're not just buying a product. You're funding 
+                    speech therapy for a non-verbal child. You're providing art supplies that help 
+                    children express themselves. You're supporting job training programs that build 
+                    independence and dignity.
+                </p>
+                <p class="story-text">
+                    You're telling 1,700 schools full of extraordinary children: "You matter. Your dreams 
+                    matter. Your future matters."
+                </p>
+                
+                <div class="story-highlight">
+                    <p style="font-size: 1.3rem; color: #f5576c; font-weight: bold; margin-bottom: 15px;">
+                        "Thanks to our online store, we've funded new sensory equipment, hired an additional 
+                        therapist, and provided scholarships to 15 families who couldn't afford tuition."
+                    </p>
+                    <p style="color: #555;">— School Administrator, Chittagong</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+        <div class="container">
+            <h2>Ready to Transform Commerce into Impact?</h2>
+            <p>Launch your school's eCommerce platform and create sustainable funding for your students</p>
+            <div class="cta-buttons" style="justify-content: center;">
+                <a href="#" class="btn btn-primary">Start Your Store</a>
+                <a href="#" class="btn btn-secondary">See Demo</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
