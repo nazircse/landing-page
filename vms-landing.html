@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central VMS - Powering Supply Chain for Special Needs Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,0 L1200,0 L1200,400 Q900,350 600,400 T0,400 Z" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat;
+            background-size: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+            opacity: 0.95;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #43e97b;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #43e97b;
+        }
+
+        /* Network Section */
+        .network {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .network-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #43e97b;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 100px 0;
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .workflow-step {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .workflow-step h3 {
+            margin-top: 20px;
+            margin-bottom: 15px;
+            color: #43e97b;
+            font-size: 1.3rem;
+        }
+
+        .workflow-step p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        /* Vendor Benefits */
+        .vendor-benefits {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 100px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .benefit-card h3 {
+            color: #43e97b;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Impact Section */
+        .impact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .impact-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .impact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .impact-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .impact-highlight {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-top: 40px;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: #2d3748;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>The Bridge Between Supply and Impact</h1>
+                <p>Central Vendor Management System for 1,700 Special Needs Schools</p>
+                <div class="hero-subtitle">
+                    Connecting quality vendors with schools that change lives
+                </div>
+                <div class="cta-buttons">
+                    <a href="#features" class="btn btn-primary">Explore System</a>
+                    <a href="#vendors" class="btn btn-secondary">Become a Vendor</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Network Section -->
+    <section class="network">
+        <div class="container">
+            <h2 class="section-title">A Network Built on Purpose</h2>
+            <p class="section-subtitle">
+                Our centralized vendor management system creates efficiency, transparency, and impact across 
+                Bangladesh's largest special needs education ecosystem
+            </p>
+            
+            <div class="network-stats">
+                <div class="stat-box">
+                    <div class="stat-icon">🏫</div>
+                    <div class="stat-number">1,700</div>
+                    <div class="stat-label">Schools Connected</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🏭</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Vendor Partners</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-number">Real-Time</div>
+                    <div class="stat-label">Inventory Sync</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-number">Seamless</div>
+                    <div class="stat-label">Order Fulfillment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+                A streamlined process that connects vendors, products, and schools in perfect harmony
+            </p>
+            
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h3>Vendor Onboarding</h3>
+                    <p>
+                        Quick, secure registration process with verification. Join a network dedicated to 
+                        supporting special needs education.
+                    </p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h3>Product Listing</h3>
+                    <p>
+                        Upload products with detailed information. Centralized catalog management makes it easy 
+                        to reach 1,700 schools instantly.
+                    </p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h3>Inventory Sync</h3>
+                    <p>
+                        Real-time inventory synchronization across all school eCommerce platforms. No overselling, 
+                        no confusion.
+                    </p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h3>Order Distribution</h3>
+                    <p>
+                        Automated order routing and fulfillment tracking. Know exactly what to ship and when, 
+                        with complete transparency.
+                    </p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <h3>Payment Processing</h3>
+                    <p>
+                        Secure, automated payment reconciliation. Get paid on time, every time, with detailed 
+                        financial reporting.
+                    </p>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <h3>Performance Analytics</h3>
+                    <p>
+                        Comprehensive insights into your sales, popular products, and growth opportunities. 
+                        Data-driven success.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Enterprise-Grade Features</h2>
+            <p class="section-subtitle">
+                Built for scale, designed for impact, engineered for reliability
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3 class="feature-title">Secure Vendor Portal</h3>
+                    <p class="feature-description">
+                        Dedicated vendor dashboard with role-based access control. Manage your business with 
+                        confidence and security.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Centralized Catalog</h3>
+                    <p class="feature-description">
+                        Single source of truth for all products. Update once, reflect everywhere across 1,700 
+                        school stores instantly.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">Real-Time Synchronization</h3>
+                    <p class="feature-description">
+                        Inventory, pricing, and product details sync in real-time. Always accurate, always 
+                        up-to-date across the entire network.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3 class="feature-title">Smart Order Management</h3>
+                    <p class="feature-description">
+                        Automated order distribution, tracking, and fulfillment status. Complete visibility 
+                        from order to delivery.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Financial Reconciliation</h3>
+                    <p class="feature-description">
+                        Automated payment processing and detailed financial reports. Transparent, accurate, 
+                        and hassle-free accounting.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">Advanced Analytics</h3>
+                    <p class="feature-description">
+                        Performance metrics, sales trends, and growth insights. Make informed decisions with 
+                        comprehensive data visualization.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3 class="feature-title">API Integration</h3>
+                    <p class="feature-description">
+                        Seamless integration with all 1,700 school eCommerce platforms. RESTful APIs for 
+                        flexibility and scalability.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Multi-Device Access</h3>
+                    <p class="feature-description">
+                        Manage your vendor account from anywhere, any device. Responsive design ensures 
+                        productivity on the go.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Quality Assurance</h3>
+                    <p class="feature-description">
+                        Product verification and quality standards enforcement. Maintain trust and excellence 
+                        across the network.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendor Benefits Section -->
+    <section class="vendor-benefits" id="vendors">
+        <div class="container">
+            <h2 class="section-title">Why Partner With Us?</h2>
+            <p class="section-subtitle">
+                Join a mission-driven marketplace where business success creates social impact
+            </p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>🌟 Instant Market Access</h3>
+                    <p>
+                        Reach 1,700 schools and their communities instantly. One platform, unlimited potential 
+                        customers who believe in your products.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>💼 Business Growth</h3>
+                    <p>
+                        Predictable demand, automated processes, and comprehensive analytics. Focus on growth 
+                        while we handle the complexity.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>🤝 Purpose-Driven Partnership</h3>
+                    <p>
+                        Your products directly support special needs education. Every sale creates impact, 
+                        every transaction changes lives.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>⚙️ Operational Efficiency</h3>
+                    <p>
+                        Centralized management eliminates redundancy. Update products once, manage orders from 
+                        one dashboard, get paid automatically.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>📊 Data-Driven Insights</h3>
+                    <p>
+                        Understand buying patterns, optimize inventory, and identify opportunities. Make smarter 
+                        business decisions with real data.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>🏆 Brand Visibility</h3>
+                    <p>
+                        Showcase your brand across Bangladesh's largest special needs education network. Build 
+                        reputation and trust at scale.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <div class="container">
+            <div class="impact-content">
+                <h2>Supply Chain with a Soul</h2>
+                <p class="impact-text">
+                    Traditional supply chains optimize for profit. We optimize for impact. Every product 
+                    delivered through our VMS doesn't just fill an order—it enables education, therapy, 
+                    and opportunity for children with special needs.
+                </p>
+                <p class="impact-text">
+                    When vendors partner with us, they become part of something bigger. They're not just 
+                    suppliers—they're enablers of dreams, facilitators of inclusion, champions of equal 
+                    opportunity.
+                </p>
+                
+                <div class="impact-highlight">
+                    <p style="font-size: 1.4rem; margin-bottom: 20px;">
+                        <strong>This is commerce reimagined.</strong>
+                    </p>
+                    <p style="font-size: 1.2rem;">
+                        Where efficiency meets empathy, where technology serves humanity, and where every 
+                        transaction creates ripples of positive change across Bangladesh.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+        <div class="container">
+            <h2>Ready to Make an Impact?</h2>
+            <p>Join our vendor network and be part of Bangladesh's special needs education revolution</p>
+            <div class="cta-buttons" style="justify-content: center;">
+                <a href="#" class="btn btn-primary">Become a Vendor</a>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

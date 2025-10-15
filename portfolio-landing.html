@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Portfolio - Transforming Special Needs Education Across Bangladesh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgb(255,255,255);stop-opacity:0.1"/><stop offset="100%" style="stop-color:rgb(255,255,255);stop-opacity:0"/></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad)"/></svg>') no-repeat;
+            background-size: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+            opacity: 0.95;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease 0.4s both;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .mission-card {
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .mission-card:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .mission-card:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .mission-card:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .mission-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .mission-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .mission-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Impact Stats Section */
+        .impact-stats {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 100px 0;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Ecosystem Section */
+        .ecosystem {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .ecosystem-card {
+            padding: 40px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .ecosystem-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .ecosystem-card h3 {
+            color: #667eea;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .ecosystem-card p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .ecosystem-card ul {
+            list-style: none;
+            color: #555;
+        }
+
+        .ecosystem-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .ecosystem-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Transparency Section */
+        .transparency {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 100px 0;
+        }
+
+        .transparency-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .transparency-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .transparency-card h3 {
+            color: #f5576c;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .transparency-icon {
+            font-size: 2.5rem;
+        }
+
+        .transparency-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Stakeholders Section */
+        .stakeholders {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+
+        .stakeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stakeholder-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stakeholder-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .stakeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .stakeholder-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .stakeholder-card p {
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        /* Call to Action */
+        .final-cta {
+            background: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transparency That Inspires Trust</h1>
+                <p class="hero-tagline">Impact Portfolio & Statistical Dashboard</p>
+                <p class="hero-subtitle">
+                    Track every school, every student, every success story. Real-time data visualization 
+                    showing how your investment transforms lives across 1,700 special needs schools in Bangladesh.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#stats" class="btn btn-primary">View Impact Data</a>
+                    <a href="#login" class="btn btn-secondary">Investor Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="container">
+            <h2 class="section-title">Our Mission, Vision & Goal</h2>
+            <p class="section-subtitle">
+                Building Bangladesh's most comprehensive digital ecosystem for special needs education
+            </p>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">🎯</div>
+                    <h3>Our Goal</h3>
+                    <p>
+                        To establish a sustainable, integrated digital ecosystem that enhances operational 
+                        efficiency, financial viability, and educational impact of 1,700 special needs schools 
+                        across Bangladesh.
+                    </p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">❤️</div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        Empowering every special needs child in Bangladesh with access to quality education, 
+                        modern technology, and inclusive opportunities through innovative digital solutions 
+                        that transform schools into centers of excellence.
+                    </p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">🌟</div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        A Bangladesh where every child with special needs receives world-class education, 
+                        where technology bridges gaps instead of creating them, and where inclusive education 
+                        is not just a right but a beautiful reality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats Section -->
+    <section class="impact-stats" id="stats">
+        <div class="container">
+            <h2 class="section-title">Impact by the Numbers</h2>
+            <p class="section-subtitle">
+                Real-time data showing the transformation happening across Bangladesh
+            </p>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">🏫</div>
+                    <div class="stat-number">1,700</div>
+                    <div class="stat-label">Special Needs Schools Connected</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍👩‍👧‍👦</div>
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Students Empowered</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🏫</div>
+                    <div class="stat-number">15K+</div>
+                    <div class="stat-label">Teachers & Staff Supported</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-number">1,700</div>
+                    <div class="stat-label">Active School Stores</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number">Millions</div>
+                    <div class="stat-label">Revenue Generated for Schools</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-number">64</div>
+                    <div class="stat-label">Districts Covered</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Transparency & Accountability</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Lives Changed Forever</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section class="ecosystem">
+        <div class="container">
+            <h2 class="section-title">The Complete Ecosystem</h2>
+            <p class="section-subtitle">
+                Four integrated systems working in harmony to transform special needs education
+            </p>
+            
+            <div class="ecosystem-grid">
+                <div class="ecosystem-card">
+                    <h3>🏫 School Management System</h3>
+                    <p>
+                        Cloud-based, multi-tenant platform serving all 1,700 schools with comprehensive 
+                        educational, administrative, and financial management.
+                    </p>
+                    <ul>
+                        <li>Student & academic management</li>
+                        <li>Attendance & communication</li>
+                        <li>Financial transparency</li>
+                        <li>Live classes & materials</li>
+                        <li>Document generation</li>
+                    </ul>
+                </div>
+
+                <div class="ecosystem-card">
+                    <h3>🛍️ eCommerce with CRM</h3>
+                    <p>
+                        Integrated online store for each school to generate sustainable revenue through 
+                        product sales and community support.
+                    </p>
+                    <ul>
+                        <li>Multi-school storefronts</li>
+                        <li>Secure payment gateway</li>
+                        <li>Order management & tracking</li>
+                        <li>Wholesale capabilities</li>
+                        <li>Advanced analytics</li>
+                    </ul>
+                </div>
+
+                <div class="ecosystem-card">
+                    <h3>🏭 Central Vendor Management</h3>
+                    <p>
+                        Centralized platform connecting vendors with all 1,700 school stores for efficient 
+                        supply chain management.
+                    </p>
+                    <ul>
+                        <li>Vendor onboarding & management</li>
+                        <li>Real-time inventory sync</li>
+                        <li>Automated order distribution</li>
+                        <li>Payment reconciliation</li>
+                        <li>Performance analytics</li>
+                    </ul>
+                </div>
+
+                <div class="ecosystem-card">
+                    <h3>📊 Portfolio Dashboard</h3>
+                    <p>
+                        Public-facing transparency portal showing real-time impact data for investors, 
+                        donors, and stakeholders.
+                    </p>
+                    <ul>
+                        <li>Live statistical visualization</li>
+                        <li>School-wise data tracking</li>
+                        <li>District & division analytics</li>
+                        <li>Revenue & impact reports</li>
+                        <li>Stakeholder access control</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparency Features Section -->
+    <section class="transparency">
+        <div class="container">
+            <h2 class="section-title">Complete Transparency</h2>
+            <p class="section-subtitle">
+                Every data point, every metric, every success—visible and verifiable
+            </p>
+            
+            <div class="transparency-features">
+                <div class="transparency-card">
+                    <h3>
+                        <span class="transparency-icon">📈</span>
+                        Real-Time Analytics
+                    </h3>
+                    <p>
+                        Live dashboards showing school performance, student progress, revenue generation, 
+                        and operational metrics. Data updates in real-time, giving you instant visibility 
+                        into the entire ecosystem.
+                    </p>
+                </div>
+
+                <div class="transparency-card">
+                    <h3>
+                        <span class="transparency-icon">🗺️</span>
+                        Geographic Visualization
+                    </h3>
+                    <p>
+                        District-wise and division-wise data representation. See impact distribution across 
+                        all 64 districts of Bangladesh with interactive maps and regional analytics.
+                    </p>
+                </div>
+
+                <div class="transparency-card">
+                    <h3>
+                        <span class="transparency-icon">🏫</span>
+                        Individual School Tracking
+                    </h3>
+                    <p>
+                        Drill down to individual school data—enrollment, attendance, revenue, academic 
+                        performance. Every school's story is visible and celebrated.
+                    </p>
+                </div>
+
+                <div class="transparency-card">
+                    <h3>
+                        <span class="transparency-icon">💹</span>
+                        Financial Reports
+                    </h3>
+                    <p>
+                        Comprehensive financial tracking showing revenue generation, expense allocation, 
+                        and fund utilization. Complete transparency on how resources create impact.
+                    </p>
+                </div>
+
+                <div class="transparency-card">
+                    <h3>
+                        <span class="transparency-icon">📱</span>
+                        Accessible Anywhere
+                    </h3>
+                    <p>
+                        Public overview for transparency, secure login for detailed stakeholder insights. 
+                        Access from any device, anywhere in the world.
+                    </p>
+                </div>
+
+                <div class="transparency-card">
+                    <h3>
+                        <span class="transparency-icon">🔒</span>
+                        Secure & Verified
+                    </h3>
+                    <p>
+                        Role-based access control ensures data integrity while maintaining transparency. 
+                        Investors and donors see verified, auditable information.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stakeholders Section -->
+    <section class="stakeholders">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Built for Every Stakeholder</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">
+                Serving the needs of everyone invested in special needs education
+            </p>
+            
+            <div class="stakeholder-grid">
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">💼</div>
+                    <h3>Investors</h3>
+                    <p>
+                        Track ROI, social impact metrics, and growth trajectories. See exactly how your 
+                        investment creates sustainable change.
+                    </p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🤝</div>
+                    <h3>Donors</h3>
+                    <p>
+                        Watch your contributions transform into educational materials, therapy sessions, 
+                        and opportunities for children.
+                    </p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🏛️</div>
+                    <h3>Government Bodies</h3>
+                    <p>
+                        Access comprehensive data for policy making, resource allocation, and monitoring 
+                        progress toward inclusive education goals.
+                    </p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🏫</div>
+                    <h3>School Administrators</h3>
+                    <p>
+                        Benchmark performance, share success stories, and demonstrate impact to your 
+                        community and supporters.
+                    </p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">👨‍👩‍👧</div>
+                    <h3>Parents & Families</h3>
+                    <p>
+                        See the bigger picture—how your child's school connects to a nationwide movement 
+                        for inclusive education.
+                    </p>
+                </div>
+
+                <div class="stakeholder-card">
+                    <div class="stakeholder-icon">🌍</div>
+                    <h3>International Partners</h3>
+                    <p>
+                        Verified impact data for partnerships, collaborations, and global advocacy for 
+                        special needs education.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="login">
+        <div class="container">
+            <h2>Join the Movement</h2>
+            <p>
+                Whether you're an investor seeking impact, a donor wanting transparency, or a partner 
+                looking to collaborate—our portfolio shows you exactly how we're transforming special 
+                needs education across Bangladesh.
+            </p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Investor Login</a>
+                <a href="#" class="btn btn-secondary">View Public Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Special Needs Education Ecosystem</h3>
+                <p style="max-width: 600px; margin: 0 auto 30px;">
+                    Empowering 1,700 schools, transforming 100,000+ lives, building an inclusive Bangladesh
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#stats">Impact Data</a>
+                <a href="#ecosystem">Our Ecosystem</a>
+                <a href="#transparency">Transparency</a>
+                <a href="#login">Investor Portal</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Special Needs Education Ecosystem. Built with ❤️ for every child in Bangladesh.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">
+                    In accordance with the Persons with Disability Rights and Protection Act 2013
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
