@@ -1,1 +1,235 @@
-Hi
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Needs Education Ecosystem - Empowering Every Child</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .system-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .system-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .system-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .system-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .system-card p {
+            color: #4a5568;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .system-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .system-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .overview {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .overview h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .overview-stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 15px;
+        }
+
+        .overview-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .overview-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1.1rem;
+            }
+
+            .systems-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Special Needs Education Ecosystem 🌟</h1>
+            <p>Empowering 1,700 special needs schools across Bangladesh through innovative digital solutions. Creating sustainable revenue, transparent impact, and enhanced educational outcomes for every child.</p>
+        </div>
+
+        <div class="overview">
+            <h2>Our Comprehensive Digital Ecosystem</h2>
+            <p style="text-align: center; color: #4a5568; margin-bottom: 2rem;">Four interconnected systems working together to transform special needs education in Bangladesh</p>
+            <div class="overview-content">
+                <div class="overview-stat">
+                    <div class="overview-number">1,700</div>
+                    <div class="overview-label">Schools Connected</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-number">85,000+</div>
+                    <div class="overview-label">Students Served</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-number">৳12Cr+</div>
+                    <div class="overview-label">Revenue Generated</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-number">98%</div>
+                    <div class="overview-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="systems-grid">
+            <div class="system-card">
+                <div class="system-icon">🎓</div>
+                <h3>School Management System (SMS)</h3>
+                <p>Comprehensive management solution for administrative, academic, and financial operations tailored for special needs education.</p>
+                <a href="sms-landing.html" class="system-link">Explore SMS →</a>
+            </div>
+
+            <div class="system-card">
+                <div class="system-icon">🛒</div>
+                <h3>eCommerce with CRM</h3>
+                <p>Integrated eCommerce platform generating sustainable revenue for schools while supporting student welfare and development.</p>
+                <a href="ecommerce-landing.html" class="system-link">Explore eCommerce →</a>
+            </div>
+
+            <div class="system-card">
+                <div class="system-icon">🤝</div>
+                <h3>Vendor Management System (VMS)</h3>
+                <p>Centralized platform connecting vendors with schools, streamlining supply chain and creating supportive business networks.</p>
+                <a href="vms-landing.html" class="system-link">Explore VMS →</a>
+            </div>
+
+            <div class="system-card">
+                <div class="system-icon">📊</div>
+                <h3>Portfolio & Analytics</h3>
+                <p>Transparent impact reporting and statistical visualization for investors, donors, and stakeholders with real-time data.</p>
+                <a href="portfolio-landing.html" class="system-link">Explore Portfolio →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Special Needs Education Ecosystem. Transforming lives through technology, transparency, and compassion.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Building a sustainable future for every child with special needs in Bangladesh 💝</p>
+        </div>
+    </div>
+</body>
+</html>
