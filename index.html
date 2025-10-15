@@ -1,1 +1,92 @@
-Hi
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inclusive Ecosystem – Landing</title>
+  <meta name="description" content="Four interconnected applications empowering 1700 special needs schools across Bangladesh." />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 22px; }
+    .tile { display: block; padding: 18px; border-radius: 16px; text-decoration: none; color: var(--text); background: rgba(255,255,255,0.8); border: 1px solid rgba(124,58,237,0.12); box-shadow: 0 6px 14px rgba(31,41,55,0.08); }
+    .tile:hover { transform: translateY(-2px); transition: transform .15s ease; }
+    .tile h3 { margin: 0 0 6px; font-size: 18px; }
+    .tile p { margin: 0; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="emotional-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Inclusive Ecosystem</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./sms.html">SMS</a>
+        <a href="./ecommerce-crm.html">eCommerce + CRM</a>
+        <a href="./vms.html">VMS</a>
+        <a href="./portfolio.html">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">For every child in Bangladesh</span>
+        <h1>Four Applications. One Caring Ecosystem.</h1>
+        <p class="lead">A modern, secure, cloud-native platform designed to enhance education, generate sustainable revenue, streamline operations and ensure transparent impact for 1700 special needs schools.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#explore">Explore</a>
+          <a class="btn btn-secondary" href="./portfolio.html">See Impact</a>
+        </div>
+
+        <div class="hero-figure">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?q=80&w=1600&auto=format&fit=crop" alt="Inclusive classroom with supportive teachers and joyful learners" />
+            <div class="caption">Technology with heart—centered on dignity and inclusion.</div>
+          </div>
+        </div>
+
+        <div class="kpis" role="list" aria-label="Key outcome metrics">
+          <div class="kpi" role="listitem"><div class="num">1700</div><div class="label">Schools</div></div>
+          <div class="kpi" role="listitem"><div class="num">4</div><div class="label">Applications</div></div>
+          <div class="kpi" role="listitem"><div class="num">Nationwide</div><div class="label">Coverage</div></div>
+          <div class="kpi" role="listitem"><div class="num">Scalable</div><div class="label">Architecture</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="section">
+      <div class="container">
+        <h2>Choose a system</h2>
+        <p class="sub">Dive deeper into the four interconnected applications.</p>
+        <div class="tile-grid">
+          <a class="tile" href="./sms.html">
+            <h3>School Management System (SMS)</h3>
+            <p>Academic, admin and finance—made simple and inclusive.</p>
+          </a>
+          <a class="tile" href="./ecommerce-crm.html">
+            <h3>eCommerce + CRM</h3>
+            <p>Revenue generation with built‑in CRM to fund student care.</p>
+          </a>
+          <a class="tile" href="./vms.html">
+            <h3>Vendor Management System (VMS)</h3>
+            <p>Centralized vendors, products and distribution at scale.</p>
+          </a>
+          <a class="tile" href="./portfolio.html">
+            <h3>Portfolio Website</h3>
+            <p>Transparent dashboards for investors, donors and stakeholders.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Built with care, for lasting change</div>
+  </footer>
+</body>
+</html>
